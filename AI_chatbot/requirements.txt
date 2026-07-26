@@ -1,0 +1,31 @@
+# Offline Voice Chatbot — dependencies
+#
+# Recommended: Python 3.11 or 3.12. Python 3.13 works but faster-whisper's
+# backend (ctranslate2) can lag behind on brand-new Python releases, so if
+# you hit install/import errors on 3.13, fall back to 3.11/3.12.
+
+# --- Core LLM client (talks to local Ollama server) ---
+ollama>=0.3.0
+
+# --- Offline Speech-to-Text ---
+faster-whisper>=1.0.3      # CTranslate2-based Whisper, runs fully local (CPU or GPU)
+
+# --- Offline Text-to-Speech ---
+pyttsx3>=2.90               # Uses OS-native offline TTS engines (SAPI5/NSSpeechSynth/espeak)
+
+# --- Audio I/O ---
+sounddevice>=0.4.6
+soundfile>=0.12.1
+numpy>=1.26.0
+
+# --- Voice activity detection (auto-stop recording on silence) ---
+webrtcvad>=2.0.10
+
+# setuptools>=82 removed the pkg_resources module that webrtcvad still
+# imports at load time, which breaks it with a
+# "ModuleNotFoundError: No module named 'pkg_resources'" error.
+# Pinning below 82 keeps pkg_resources available.
+setuptools<82
+
+# --- Misc / UX ---
+rich>=13.7.0                 # Console formatting

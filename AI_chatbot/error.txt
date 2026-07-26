@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "C:\Users\adity\Downloads\Aditya Data\files\main.py", line 28, in <module>
+    from rich.console import Console
+ModuleNotFoundError: No module named 'rich'
